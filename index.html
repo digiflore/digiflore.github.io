@@ -1,510 +1,840 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-BXMVHFDKNB"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXMVHFDKNB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+      gtag("config", "G-BXMVHFDKNB");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digiflore — L'Atelier de Flore</title>
+    <meta
+      name="description"
+      content="L'Atelier de Flore, un outil d'aide à la rédaction pour les auteurs. Analysez vos textes, repérez les répétitions et améliorez votre écriture."
+    />
+    <link rel="icon" href="./img/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Lora:ital@1&display=swap"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    gtag('config', 'G-BXMVHFDKNB');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digiflore</title>
-  <!-- <meta name="description"
-    content="Digiflore — Créatrice numérique passionnée par le web, le game design et l'écriture." /> -->
-  <meta name="description" content="Digiflore — Créatrice numérique passionnée par le web et le game design." />
-  <link rel="icon" href="./img/logo.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Lora:ital@1&display=swap">
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+      :root {
+        --cream: #faf5ef;
+        --beige: #f0e3d0;
+        --border: #ead9c8;
+        --accent: #c9a88a;
+        --brown-dark: #2a2118;
+        --brown-mid: #6b4f3a;
+        --brown-muted: #9c8472;
+        --footer-bg: #f0e3d0;
+      }
 
-    :root {
-      --cream: #FAF5EF;
-      --beige: #F0E3D0;
-      --border: #EAD9C8;
-      --accent: #C9A88A;
-      --brown-dark: #2A2118;
-      --brown-mid: #6B4F3A;
-      --brown-muted: #9C8472;
-      --footer-bg: #F0E3D0;
-    }
+      html {
+        scroll-behavior: smooth;
+      }
 
-    html {
-      scroll-behavior: smooth;
-    }
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 400;
+        background: var(--cream);
+        color: var(--brown-dark);
+        min-height: 100vh;
+      }
 
-    body {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 400;
-      background: var(--cream);
-      color: var(--brown-dark);
-      min-height: 100vh;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 2.5rem;
-      background: var(--cream);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--brown-dark);
-      text-decoration: none;
-    }
-
-    .nav-logo img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      image-rendering: pixelated;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--brown-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--brown-dark);
-    }
-
-    /* ── HERO ── */
-    .hero {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2.5rem;
-      align-items: center;
-      padding: 3.5rem 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-avatar {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: var(--beige);
-      border: 3px solid var(--border);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .hero-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      image-rendering: pixelated;
-    }
-
-    .hero-text h1 {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--brown-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-tagline {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-size: 30px;
-      color: var(--brown-mid);
-      margin-bottom: 1rem;
-      line-height: 1.3;
-    }
-
-    .hero-text p {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--brown-muted);
-      max-width: 480px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 1.25rem;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      background: var(--beige);
-      color: var(--brown-mid);
-      border: 1px solid var(--border);
-    }
-
-    /* ── SECTIONS ── */
-    .section {
-      padding: 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 1.75rem;
-    }
-
-    .section-num {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--brown-dark);
-    }
-
-    /* ── CARDS ── */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
-      text-decoration: none;
-      display: block;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-    }
-
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      font-size: 22px;
-    }
-
-    .card-icon.warm {
-      background: var(--beige);
-      color: var(--brown-mid);
-    }
-
-    .card-icon.blue {
-      background: #DDE8F5;
-      color: #3A5B8A;
-    }
-
-    .card-icon.peach {
-      background: #F5E0D5;
-      color: #8A3A3A;
-    }
-
-    /* Simple pixel icons via SVG */
-    .icon-code::before {
-      content: "⌨";
-      font-size: 20px;
-    }
-
-    .icon-game::before {
-      content: "🎮";
-      font-size: 20px;
-    }
-
-    .icon-quill::before {
-      content: "✍";
-      font-size: 20px;
-    }
-
-    .card-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .card-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--brown-dark);
-      margin-bottom: 6px;
-    }
-
-    .card-desc {
-      font-size: 12px;
-      line-height: 1.6;
-      color: var(--brown-muted);
-    }
-
-    .card-link {
-      margin-top: 1rem;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--brown-mid);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .card-link::after {
-      content: " →";
-    }
-
-    /* ── ABOUT ── */
-    .about-wrap {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .about-img {
-      background: var(--beige);
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      height: 160px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .about-img img {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      image-rendering: pixelated;
-    }
-
-    .about-text p {
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--brown-mid);
-      margin-bottom: 0.75rem;
-    }
-
-    .about-text p strong {
-      color: var(--brown-dark);
-      font-weight: 700;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      padding: 1.25rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--footer-bg);
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-copy {
-      font-size: 11px;
-      color: var(--brown-muted);
-      letter-spacing: 0.5px;
-    }
-
-    footer a {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      color: var(--brown-mid);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--brown-dark);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 640px) {
+      /* ── NAV ── */
       nav {
-        padding: 1rem 1.25rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 2.5rem;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--brown-dark);
+        text-decoration: none;
+      }
+
+      .nav-logo img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        image-rendering: pixelated;
       }
 
       .nav-links {
-        gap: 1.25rem;
+        display: flex;
+        gap: 2rem;
+        list-style: none;
       }
 
+      .nav-links a {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--brown-muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--brown-dark);
+      }
+
+      /* ── HERO ── */
       .hero {
-        grid-template-columns: 1fr;
-        padding: 2rem 1.25rem;
-        gap: 1.5rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        padding: 3.5rem 2.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: var(--beige);
+        border: 3px solid var(--border);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .hero-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        image-rendering: pixelated;
+      }
+
+      .hero-text h1 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--brown-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-button {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 12px 22px;
+        background: var(--brown-dark);
+        color: var(--cream);
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+
+      .hero-button:hover {
+        background: var(--brown-mid);
+        transform: translateY(-2px);
       }
 
       .hero-tagline {
-        font-size: 24px;
+        font-family: "Lora", serif;
+        font-style: italic;
+        font-size: 30px;
+        color: var(--brown-mid);
+        margin-bottom: 1rem;
+        line-height: 1.3;
       }
 
+      .hero-text p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--brown-muted);
+        max-width: 480px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 1.25rem;
+      }
+
+      .tag {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: var(--beige);
+        color: var(--brown-mid);
+        border: 1px solid var(--border);
+      }
+
+      /* ── SECTIONS ── */
       .section {
-        padding: 2rem 1.25rem;
+        padding: 2.5rem;
+        border-bottom: 1px solid var(--border);
       }
 
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 1.75rem;
+      }
+
+      .section-num {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .section-title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--brown-dark);
+      }
+
+      /* ── CARDS ── */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.25rem;
+        text-decoration: none;
+        display: block;
+        transition:
+          transform 0.2s,
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      }
+
+      .card-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 22px;
+      }
+
+      .card-icon.warm {
+        background: var(--beige);
+        color: var(--brown-mid);
+      }
+
+      .card-icon.blue {
+        background: #dde8f5;
+        color: #3a5b8a;
+      }
+
+      .card-icon.peach {
+        background: #f5e0d5;
+        color: #8a3a3a;
+      }
+
+      /* Simple pixel icons via SVG */
+      .icon-code::before {
+        content: "⌨";
+        font-size: 20px;
+      }
+
+      .icon-game::before {
+        content: "🎮";
+        font-size: 20px;
+      }
+
+      .icon-quill::before {
+        content: "✍";
+        font-size: 20px;
+      }
+
+      .card-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+
+      .card-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--brown-dark);
+        margin-bottom: 6px;
+      }
+
+      .card-desc {
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--brown-muted);
+      }
+
+      .card-link {
+        margin-top: 1rem;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--brown-mid);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .card-link::after {
+        content: " →";
+      }
+
+      .atelier-intro {
+        max-width: 680px;
+        margin-bottom: 2rem;
+      }
+
+      .atelier-intro h2 {
+        font-family: "Lora", serif;
+        font-size: 26px;
+        font-weight: 400;
+        color: var(--brown-dark);
+        margin-bottom: 0.75rem;
+      }
+
+      .atelier-intro p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--brown-muted);
+      }
+
+      .atelier-cta {
+        margin-top: 2rem;
+      }
+
+      /* ── ABOUT ── */
       .about-wrap {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2.5rem;
+        align-items: center;
       }
 
+      .about-img {
+        background: var(--beige);
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .about-img img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        image-rendering: pixelated;
+      }
+
+      .about-text p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--brown-mid);
+        margin-bottom: 0.75rem;
+      }
+
+      .about-text p strong {
+        color: var(--brown-dark);
+        font-weight: 700;
+      }
+
+      /* ── FOOTER ── */
       footer {
-        flex-direction: column;
-        gap: 0.5rem;
-        text-align: center;
+        padding: 1.25rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--footer-bg);
+        border-top: 1px solid var(--border);
       }
-    }
-  </style>
-</head>
 
-<body>
+      .footer-copy {
+        font-size: 11px;
+        color: var(--brown-muted);
+        letter-spacing: 0.5px;
+      }
 
-  <!-- NAV -->
-  <nav>
-    <a href="./index.html" class="nav-logo">
-      <img src="./img/logo.png" loading="lazy" alt="Logo Digiflore" />
-      Digiflore
-    </a>
-    <ul class="nav-links">
-      <li><a href="./index.html" class="active">Accueil</a></li>
-      <li><a href="./pages/services.html">Services</a></li>
-      <li><a href="./pages/apropos.html">À propos</a></li>
-      <li><a href="./pages/contact.html">Contact</a></li>
-    </ul>
-  </nav>
+      footer a {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        color: var(--brown-mid);
+        text-decoration: none;
+      }
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-avatar">
-      <img src="./img/logo.png" loading="lazy" alt="Avatar pixel art de Flore" />
-    </div>
-    <div class="hero-text">
-      <h1>Digiflore</h1>
-      <p class="hero-tagline">Code, jeux &amp; mots.</p>
-      <p>Créatrice numérique passionnée par le web, le game design et l'écriture. Bienvenue dans mes univers ✨</p>
-      <div class="tags">
-        <span class="tag">Développement web</span>
-        <span class="tag">Jeux indé</span>
-        <span class="tag">Écriture</span>
+      footer a:hover {
+        color: var(--brown-dark);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 640px) {
+        nav {
+          padding: 1rem 1.25rem;
+        }
+
+        .nav-links {
+          gap: 1.25rem;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 2rem 1.25rem;
+          gap: 1.5rem;
+        }
+
+        .hero-tagline {
+          font-size: 24px;
+        }
+
+        .section {
+          padding: 2rem 1.25rem;
+        }
+
+        .about-wrap {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        footer {
+          flex-direction: column;
+          gap: 0.5rem;
+          text-align: center;
+        }
+      }
+
+      /* OFFRES */
+      .offers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        max-width: 850px;
+      }
+
+      .offer-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.75rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .offer-card.premium {
+        border: 2px solid var(--accent);
+        background: #fbf7f1;
+      }
+
+      .offer-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--brown-muted);
+        font-weight: 700;
+      }
+
+      .offer-card h3 {
+        font-size: 24px;
+        margin-top: 0.5rem;
+      }
+
+      .offer-price {
+        font-family: "Lora", serif;
+        font-size: 28px;
+        color: var(--brown-mid);
+        margin: 0.75rem 0;
+      }
+
+      .offer-description {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--brown-muted);
+        min-height: 42px;
+      }
+
+      .offer-card ul {
+        list-style: none;
+        margin: 1.5rem 0;
+        flex: 1;
+      }
+
+      .offer-card li {
+        font-size: 13px;
+        color: var(--brown-mid);
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .offer-card li::before {
+        content: "✓";
+        color: var(--brown-muted);
+        margin-right: 10px;
+      }
+
+      .offer-button {
+        display: block;
+        text-align: center;
+        padding: 12px;
+        background: var(--brown-dark);
+        color: var(--cream);
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        transition: background 0.2s;
+      }
+
+      .offer-button:hover {
+        background: var(--brown-mid);
+      }
+
+      .offer-button.secondary {
+        background: var(--beige);
+        color: var(--brown-dark);
+      }
+
+      .offer-button.secondary:hover {
+        background: var(--border);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="./index.html" class="nav-logo">
+        <img src="./img/logo.png" loading="lazy" alt="Logo Digiflore" />
+        Digiflore
+      </a>
+      <ul class="nav-links">
+        <li><a href="./index.html" class="active">Accueil</a></li>
+        <li><a href="./pages/services.html">Services</a></li>
+        <li><a href="./pages/apropos.html">À propos</a></li>
+        <li><a href="./pages/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-avatar">
+        <img src="./img/logo.png" alt="Logo Digiflore" />
       </div>
-    </div>
-  </section>
 
-  <!-- UNIVERS -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <span class="section-title">Mes univers</span>
-    </div>
-    <div class="cards">
+      <div class="hero-text">
+        <h1>Digiflore</h1>
 
-      <a class="card" href="https://github.com/digiflore" target="_blank" rel="noopener">
-        <div class="card-icon warm icon-code"></div>
-        <p class="card-label">Web</p>
-        <p class="card-name">Projets web</p>
-        <p class="card-desc">Mes créations et expériences publiées sur GitHub.</p>
-        <p class="card-link">github.com/digiflore</p>
-      </a>
+        <p class="hero-tagline">Les mots ont leur atelier.</p>
 
-      <a class="card" href="https://digiflore.itch.io/" target="_blank" rel="noopener">
-        <div class="card-icon blue icon-game"></div>
-        <p class="card-label">Jeux</p>
-        <p class="card-name">Game Dev</p>
-        <p class="card-desc">Mes jeux indépendants disponibles sur itch.io.</p>
-        <p class="card-link">digiflore.itch.io</p>
-      </a>
+        <p>
+          Des créations numériques à la croisée de la technologie et de
+          l'écriture. Découvrez L'Atelier de Flore, un outil pensé pour
+          accompagner les auteurs dans le travail de leurs textes.
+        </p>
 
-      <a class="card" href="https://scribonautes.fr/users/profile/laplumedeflore/#works" target="_blank" rel="noopener">
-        <div class="card-icon peach icon-quill"></div>
-        <p class="card-label">Écriture</p>
-        <p class="card-name">La plume de Flore</p>
-        <p class="card-desc">Mes textes publiés sur scribonautes.</p>
-        <p class="card-link">Lire mes écrits</p>
-      </a>
+        <div class="tags">
+          <span class="tag">Écriture</span>
+          <span class="tag">Développement web</span>
+          <span class="tag">Création numérique</span>
+        </div>
 
-    </div>
-  </section>
+        <a class="hero-button" href="https://atelier-de-flore.pages.dev/">
+          Découvrir L'Atelier de Flore →
+        </a>
+      </div>
+    </section>
 
-  <!-- Une nouvelle aventure -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <span class="section-title">Une nouvelle aventure</span>
-    </div>
-    <div class="hero-text">
-      <p>Je réfléchis actuellement à proposer des services d'assistance digitale pour les indépendants et petites
-        entreprises.</p>
+    <!-- L'ATELIER DE FLORE -->
+    <section class="section" id="atelier">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">L'Atelier de Flore</span>
+      </div>
 
-      <p>Vous êtes entrepreneur(e) et certaines tâches administratives ou numériques vous prennent trop de temps ?
-      </p>
+      <div class="atelier-intro">
+        <h2>Un regard neuf sur vos textes.</h2>
+        <p>
+          L'Atelier de Flore accompagne les auteurs dans le travail de leurs
+          manuscrits. Un espace pour écrire, relire et repérer les petites
+          habitudes qui se glissent dans les textes.
+        </p>
+      </div>
 
-      <p>Votre avis m'intéresse !</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon warm">✍️</div>
+          <p class="card-name">Un éditeur pour écrire</p>
+          <p class="card-desc">
+            Retrouvez vos textes dans un espace de travail organisé et
+            travaillez directement sur vos fichiers.
+          </p>
+        </article>
 
-      <p>[📝 Répondre au <a href="https://forms.gle/wUnS53FHQRGqp9AN7">questionnaire</a> — 2 min]</p>
-    </div>
-  </section>
-  <!-- FOOTER -->
-  <footer>
-    <span class="footer-copy">© 2026 Digiflore</span>
-    <a href="./pages/contact.html">Contact →</a>
-  </footer>
+        <article class="card">
+          <div class="card-icon blue">🔎</div>
+          <p class="card-name">Les répétitions</p>
+          <p class="card-desc">
+            Repérez les mots qui reviennent trop souvent et identifiez les
+            répétitions dans vos textes.
+          </p>
+        </article>
 
-</body>
+        <article class="card">
+          <div class="card-icon peach">💡</div>
+          <p class="card-name">Les mots faibles</p>
+          <p class="card-desc">
+            Identifiez les formulations qui pourraient gagner en précision et en
+            force.
+          </p>
+        </article>
 
+        <article class="card">
+          <div class="card-icon warm">📖</div>
+          <p class="card-name">Les adverbes</p>
+          <p class="card-desc">
+            Repérez les adverbes pour examiner leur utilité et alléger certaines
+            phrases.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon blue">📚</div>
+          <p class="card-name">Le dictionnaire personnel</p>
+          <p class="card-desc">
+            En Premium, créez votre propre dictionnaire pour adapter l'analyse à
+            votre vocabulaire.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon peach">🔒</div>
+          <p class="card-name">Vos textes restent chez vous</p>
+          <p class="card-desc">
+            Vos manuscrits sont conservés localement sur votre ordinateur. Ils
+            ne sont pas envoyés sur nos serveurs.
+          </p>
+        </article>
+      </div>
+
+      <div class="atelier-cta">
+        <a class="hero-button" href="https://atelier-de-flore.pages.dev/">
+          Essayer L'Atelier de Flore →
+        </a>
+      </div>
+    </section>
+
+    <!-- OFFRES -->
+    <section class="section" id="offres">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Choisissez votre atelier</span>
+      </div>
+
+      <div class="atelier-intro">
+        <h2>À chacun son rythme d'écriture.</h2>
+        <p>
+          Commencez gratuitement et découvrez les outils de L'Atelier de Flore.
+          Passez à Premium lorsque vos besoins évoluent.
+        </p>
+      </div>
+
+      <div class="offers">
+        <article class="offer-card">
+          <p class="offer-label">Pour découvrir</p>
+          <h3>Gratuit</h3>
+          <p class="offer-price">0 €</p>
+          <p class="offer-description">
+            L'essentiel pour commencer à travailler vos textes.
+          </p>
+
+          <ul>
+            <li>1 espace de travail</li>
+            <li>1 fichier</li>
+            <li>Analyse des textes</li>
+            <li>Repérage des répétitions</li>
+            <li>Repérage des mots faibles et adverbes</li>
+          </ul>
+
+          <a
+            class="offer-button secondary"
+            href="https://atelier-de-flore.pages.dev/"
+          >
+            Commencer gratuitement
+          </a>
+        </article>
+
+        <article class="offer-card premium">
+          <p class="offer-label">Pour aller plus loin</p>
+          <h3>Premium</h3>
+          <p class="offer-price">Premium</p>
+          <p class="offer-description">
+            Plus de liberté pour organiser et travailler vos manuscrits.
+          </p>
+
+          <ul>
+            <li>Espaces de travail illimités</li>
+            <li>Fichiers illimités</li>
+            <li>Gestion des dossiers</li>
+            <li>Dictionnaire personnel</li>
+            <li>Suggestions personnalisées</li>
+            <li>Toutes les fonctionnalités gratuites</li>
+          </ul>
+
+          <a
+            class="offer-button"
+            href="https://digiflore8.gumroad.com/l/atelier-de-flore-premium"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Découvrir Premium
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- UNIVERS -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Mes univers</span>
+      </div>
+      <div class="cards">
+        <a
+          class="card"
+          href="https://github.com/digiflore"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="card-icon warm icon-code"></div>
+          <p class="card-label">Web</p>
+          <p class="card-name">Projets web</p>
+          <p class="card-desc">
+            Mes créations et expériences publiées sur GitHub.
+          </p>
+          <p class="card-link">github.com/digiflore</p>
+        </a>
+
+        <a
+          class="card"
+          href="https://digiflore.itch.io/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="card-icon blue icon-game"></div>
+          <p class="card-label">Jeux</p>
+          <p class="card-name">Game Dev</p>
+          <p class="card-desc">
+            Mes jeux indépendants disponibles sur itch.io.
+          </p>
+          <p class="card-link">digiflore.itch.io</p>
+        </a>
+
+        <a
+          class="card"
+          href="https://scribonautes.fr/users/profile/laplumedeflore/#works"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="card-icon peach icon-quill"></div>
+          <p class="card-label">Écriture</p>
+          <p class="card-name">La plume de Flore</p>
+          <p class="card-desc">Mes textes publiés sur scribonautes.</p>
+          <p class="card-link">Lire mes écrits</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Une nouvelle aventure -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Une nouvelle aventure</span>
+      </div>
+      <div class="hero-text">
+        <p>
+          Je réfléchis actuellement à proposer des services d'assistance
+          digitale pour les indépendants et petites entreprises.
+        </p>
+
+        <p>
+          Vous êtes entrepreneur(e) et certaines tâches administratives ou
+          numériques vous prennent trop de temps ?
+        </p>
+
+        <p>Votre avis m'intéresse !</p>
+
+        <p>
+          [📝 Répondre au
+          <a href="https://forms.gle/wUnS53FHQRGqp9AN7">questionnaire</a> — 2
+          min]
+        </p>
+      </div>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-copy">© 2026 Digiflore</span>
+      <a href="./pages/contact.html">Contact →</a>
+    </footer>
+  </body>
 </html>
