@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'Atelier de Flore — Une création Digiflore</title>
+    <meta name="description" content="Découvrez L'Atelier de Flore, un outil d'aide à la rédaction imaginé et développé par Digiflore pour accompagner les auteurs dans le travail de leurs textes." />
+    <link rel="icon" href="../img/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet" />
+    <style>
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      :root{--cream:#faf5ef;--beige:#f0e3d0;--border:#ead9c8;--accent:#c9a88a;--brown-dark:#2a2118;--brown-mid:#6b4f3a;--brown-muted:#9c8472;--white:#fff}
+      html{scroll-behavior:smooth}
+      body{font-family:"Space Grotesk",sans-serif;background:var(--cream);color:var(--brown-dark);line-height:1.6}
+      a{color:inherit}
+      nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2.5rem;background:var(--cream);border-bottom:1px solid var(--border)}
+      .nav-logo{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none}
+      .nav-logo img{width:34px;height:34px;border-radius:50%;image-rendering:pixelated}
+      .nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+      .nav-links a{font-size:11px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:var(--brown-muted)}
+      .nav-links a:hover,.nav-links a.active{color:var(--brown-dark)}
+      .hero{padding:5.5rem 2rem 5rem;text-align:center;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--cream),#f6ede3)}
+      .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brown-muted);margin-bottom:1.25rem}
+      h1{font-family:"Lora",serif;font-weight:400;font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.15;margin-bottom:.6rem}
+      .tagline{font-family:"Lora",serif;font-style:italic;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--brown-mid);margin-bottom:1.4rem}
+      .hero-copy{max-width:680px;margin:0 auto;color:var(--brown-muted);font-size:15px}
+      .actions{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+      .button{display:inline-block;padding:12px 21px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700;transition:transform .2s,background .2s}
+      .button:hover{transform:translateY(-2px)}
+      .primary{background:var(--brown-dark);color:var(--cream)}.primary:hover{background:var(--brown-mid)}
+      .secondary{background:var(--beige);color:var(--brown-dark)}.secondary:hover{background:var(--border)}
+      .section{padding:4rem 2.5rem;border-bottom:1px solid var(--border)}
+      .section-inner{max-width:1050px;margin:0 auto}
+      .section-kicker{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+      h2{font-family:"Lora",serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:400;line-height:1.25;margin-bottom:1rem}
+      .intro{max-width:700px;color:var(--brown-muted);font-size:14px;line-height:1.8;margin-bottom:2rem}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+      .card{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:1.35rem}
+      .card-icon{font-size:23px;margin-bottom:.8rem}.card h3{font-size:15px;margin-bottom:.45rem}.card p{font-size:13px;color:var(--brown-muted);line-height:1.7}
+      .privacy{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;background:var(--beige);padding:1.5rem;border-radius:13px;margin-top:1.5rem}
+      .privacy-icon{font-size:28px}.privacy p{font-size:14px;color:var(--brown-mid);line-height:1.8}
+      .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;max-width:780px}
+      .plan{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:1.6rem;display:flex;flex-direction:column}
+      .plan.premium{border:2px solid var(--accent);background:#fbf7f1}
+      .plan-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--brown-muted);font-weight:700}
+      .plan h3{font-size:23px;margin:.3rem 0}.plan p{font-size:13px;color:var(--brown-muted);margin-bottom:1rem}
+      .plan ul{list-style:none;margin:0 0 1.4rem;flex:1}.plan li{font-size:13px;color:var(--brown-mid);padding:.45rem 0;border-bottom:1px solid var(--border)}.plan li::before{content:"✓";margin-right:9px;color:var(--brown-muted)}
+      .plan .button{text-align:center}
+      .tutorial{background:#fff;border:1px dashed var(--accent);border-radius:13px;padding:1.5rem;max-width:760px}
+      .tutorial p{font-size:14px;color:var(--brown-muted)}
+      .faq{max-width:800px}.faq-item{padding:1rem 0;border-bottom:1px solid var(--border)}.faq-item h3{font-size:15px;margin-bottom:.35rem}.faq-item p{font-size:13px;color:var(--brown-muted);line-height:1.7}
+      .signature{text-align:center;padding:3rem 1.5rem}.signature p{font-family:"Lora",serif;font-style:italic;color:var(--brown-mid);font-size:20px}.signature small{display:block;margin-top:.7rem;font-size:10px;letter-spacing:2px;color:var(--brown-muted);text-transform:uppercase}
+      footer{display:flex;justify-content:space-between;gap:1rem;padding:1.2rem 2.5rem;background:var(--beige);font-size:11px;color:var(--brown-muted)}footer a{color:var(--brown-mid);text-decoration:none}
+      @media(max-width:650px){nav{padding:1rem 1.2rem;align-items:flex-start;flex-direction:column}.nav-links{gap:.7rem 1rem}.hero{padding:4rem 1.3rem}.section{padding:3rem 1.3rem}.privacy{grid-template-columns:1fr}footer{padding:1.2rem;flex-direction:column;text-align:center}}
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="../index.html"><img src="../img/logo.png" alt="Logo Digiflore" />Digiflore</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a class="active" href="./atelier-de-flore.html">L'Atelier de Flore</a></li>
+        <li><a href="./services.html">Services</a></li>
+        <li><a href="./apropos.html">À propos</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Une création Digiflore</p>
+      <h1>L'Atelier de Flore</h1>
+      <p class="tagline">Les mots ont leur atelier.</p>
+      <p class="hero-copy">Un outil d'aide à la rédaction imaginé et développé par Digiflore pour accompagner les auteurs dans le travail de leurs textes. Écrivez, relisez et prenez du recul sur vos habitudes d'écriture.</p>
+      <div class="actions">
+        <a class="button primary" href="https://atelier-de-flore.pages.dev/">Essayer gratuitement</a>
+        <a class="button secondary" href="#fonctionnalites">Découvrir les fonctionnalités</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="fonctionnalites"><div class="section-inner">
+        <p class="section-kicker">Votre espace d'écriture</p>
+        <h2>Un regard neuf sur vos textes.</h2>
+        <p class="intro">L'Atelier de Flore réunit un éditeur et des outils d'analyse pour vous aider à repérer certains automatismes, interroger vos formulations et retravailler votre manuscrit à votre rythme.</p>
+        <div class="grid">
+          <article class="card"><div class="card-icon">✍️</div><h3>Écrire et organiser</h3><p>Retrouvez vos textes dans un espace de travail organisé et travaillez directement sur vos fichiers.</p></article>
+          <article class="card"><div class="card-icon">🔎</div><h3>Repérer les répétitions</h3><p>Identifiez les mots qui reviennent souvent et examinez leur place dans votre texte.</p></article>
+          <article class="card"><div class="card-icon">💡</div><h3>Interroger les mots faibles</h3><p>Repérez certaines formulations qui pourraient gagner en précision ou en force.</p></article>
+          <article class="card"><div class="card-icon">📖</div><h3>Examiner les adverbes</h3><p>Repérez les adverbes pour évaluer leur utilité et alléger certaines phrases si nécessaire.</p></article>
+          <article class="card"><div class="card-icon">📚</div><h3>Créer votre dictionnaire</h3><p>Avec Premium, constituez un dictionnaire personnel pour adapter l'analyse à votre vocabulaire.</p></article>
+          <article class="card"><div class="card-icon">🗂️</div><h3>Gérer vos manuscrits</h3><p>Avec Premium, organisez plusieurs espaces de travail, fichiers et dossiers.</p></article>
+        </div>
+        <div class="privacy"><div class="privacy-icon">🔒</div><p><strong>Vos textes restent chez vous.</strong><br />Les manuscrits sont conservés localement sur votre ordinateur. Leur contenu n'est pas envoyé sur les serveurs de Digiflore.</p></div>
+      </div></section>
+
+      <section class="section" id="offres"><div class="section-inner">
+        <p class="section-kicker">Choisissez votre atelier</p>
+        <h2>À chacun son rythme d'écriture.</h2>
+        <p class="intro">Commencez gratuitement et découvrez les outils de L'Atelier de Flore. Passez à Premium lorsque vous avez besoin de davantage d'espace et d'outils d'organisation.</p>
+        <div class="plans">
+          <article class="plan"><span class="plan-label">Pour découvrir</span><h3>Gratuit</h3><p>L'essentiel pour commencer à travailler vos textes.</p><ul><li>1 espace de travail</li><li>1 fichier</li><li>Analyse des textes</li><li>Repérage des répétitions</li><li>Repérage des mots faibles et adverbes</li></ul><a class="button secondary" href="https://atelier-de-flore.pages.dev/">Commencer gratuitement</a></article>
+          <article class="plan premium"><span class="plan-label">Pour aller plus loin</span><h3>Premium</h3><p>Plus de liberté pour organiser et travailler vos manuscrits.</p><ul><li>Espaces de travail illimités</li><li>Fichiers illimités</li><li>Gestion des dossiers</li><li>Dictionnaire personnel</li><li>Suggestions personnalisées</li><li>Toutes les fonctionnalités gratuites</li></ul><a class="button primary" href="https://digiflore8.gumroad.com/l/atelier-de-flore-premium" target="_blank" rel="noopener noreferrer">Découvrir Premium</a></article>
+        </div>
+      </div></section>
+
+      <section class="section" id="tutoriels"><div class="section-inner">
+        <p class="section-kicker">Pour vous accompagner</p><h2>Les tutoriels arrivent.</h2>
+        <div class="tutorial"><p>Des guides et démonstrations pas à pas sont en préparation pour vous aider à prendre en main L'Atelier de Flore : créer votre espace de travail, ouvrir un manuscrit, comprendre l'analyse et utiliser les outils Premium.</p></div>
+      </div></section>
+
+      <section class="section" id="questions"><div class="section-inner faq">
+        <p class="section-kicker">Questions fréquentes</p><h2>Avant de commencer.</h2>
+        <div class="faq-item"><h3>Dois-je envoyer mes manuscrits en ligne ?</h3><p>Non. Les fichiers de travail sont conservés localement sur votre ordinateur et leur contenu n'est pas transmis aux serveurs de Digiflore.</p></div>
+        <div class="faq-item"><h3>Ai-je besoin de créer un compte ?</h3><p>Non, l'utilisation de l'application ne nécessite pas de compte utilisateur. L'accès Premium est géré à l'aide d'une clé de licence.</p></div>
+        <div class="faq-item"><h3>Comment passer à Premium ?</h3><p>Vous pouvez découvrir l'offre et obtenir une licence depuis la page d'achat Gumroad. La clé permet ensuite d'activer les fonctionnalités Premium dans l'application.</p></div>
+      </div></section>
+
+      <section class="signature"><p>Une création numérique née de la rencontre entre technologie et écriture.</p><small>Conçu et développé par Digiflore</small></section>
+    </main>
+    <footer><span>© 2026 Digiflore — L'Atelier de Flore</span><a href="../index.html">Retour à Digiflore</a></footer>
+  </body>
+</html>
