@@ -1,8 +1,9 @@
-# digiflore-works
+# digiflore
 
 Bienvenue sur mon espace de création.
 
 Ce site regroupe mes projets autour de :
+
 - 💻 Développement informatique
 - 🎮 Jeux vidéo
 - ✍️ Écriture
@@ -14,14 +15,17 @@ Ce site regroupe mes projets autour de :
 ## 🧩 Mes univers
 
 ### 💻 Projets informatiques (GitHub)
+
 Découvrez mes projets et expérimentations :
 👉 [GitHub](https://github.com/digiflore/)
 
 ### 🎮 Jeux (itch.io)
+
 Mes jeux et prototypes :
 👉 [itch.io](https://digiflore.itch.io/)
 
 ### ✍️ Écriture (Scribonautes)
+
 Mes textes et histoires :
 👉 [Scribonautes](https://scribonautes.fr/users/profile/laplumedeflore/#works) -->
 
