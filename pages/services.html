@@ -1,419 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
-<head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXMVHFDKNB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-BXMVHFDKNB');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services — Digiflore</title>
-  <meta name="description"
-    content="Services proposés par Digiflore — Google Workspace, bases de données, automatisations et génération de documents." />
-  <link rel="icon" href="../img/logo.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Lora:ital@1&display=swap">
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --cream: #FAF5EF;
-      --beige: #F0E3D0;
-      --border: #EAD9C8;
-      --accent: #C9A88A;
-      --brown-dark: #2A2118;
-      --brown-mid: #6B4F3A;
-      --brown-muted: #9C8472;
-      --footer-bg: #F0E3D0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 400;
-      background: var(--cream);
-      color: var(--brown-dark);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 2.5rem;
-      background: var(--cream);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--brown-dark);
-      text-decoration: none;
-    }
-
-    .nav-logo img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      image-rendering: pixelated;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--brown-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--brown-dark);
-    }
-
-    main {
-      flex: 1;
-      padding: 4rem 2.5rem;
-      max-width: 900px;
-    }
-
-    .page-header {
-      margin-bottom: 3rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .page-header .section-num {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-
-    .page-header h1 {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-size: 36px;
-      color: var(--brown-mid);
-      margin-bottom: 0.75rem;
-      line-height: 1.2;
-    }
-
-    .page-header p {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--brown-muted);
-      max-width: 520px;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .service-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
-    }
-
-    .service-card:not(.coming-soon):hover {
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .service-card.coming-soon {
-      opacity: 0.45;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .service-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: var(--beige);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      flex-shrink: 0;
-    }
-
-    .service-badge {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: var(--beige);
-      color: var(--brown-mid);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .service-badge.soon {
-      background: transparent;
-      color: var(--brown-muted);
-      border-color: var(--border);
-    }
-
-    .card-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .card-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--brown-dark);
-      letter-spacing: -0.3px;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-desc {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--brown-muted);
-    }
-
-    .card-arrow {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: auto;
-    }
-
-    .page-note {
-      margin-top: 1rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--brown-muted);
-    }
-
-    .page-note a {
-      color: var(--brown-mid);
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    footer {
-      padding: 1.25rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--footer-bg);
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-copy {
-      font-size: 11px;
-      color: var(--brown-muted);
-      letter-spacing: 0.5px;
-    }
-
-    footer a {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      color: var(--brown-mid);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--brown-dark);
-    }
-
-    @media (max-width: 640px) {
-      nav {
-        padding: 1rem 1.25rem;
+  <head>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-BXMVHFDKNB"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
       }
+      gtag("js", new Date());
+      gtag("config", "G-BXMVHFDKNB");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — Digiflore</title>
+    <meta
+      name="description"
+      content="Services proposés par Digiflore — Google Workspace, bases de données, automatisations et génération de documents."
+    />
+    <link rel="icon" href="../img/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Lora:ital@1&display=swap"
+    />
 
-      .nav-links {
-        gap: 1.25rem;
-      }
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/services.css" />
+  </head>
 
-      main {
-        padding: 2rem 1.25rem;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-
-      footer {
-        flex-direction: column;
-        gap: 0.5rem;
-        text-align: center;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <nav>
-    <a href="../index.html" class="nav-logo">
-      <img src="../img/logo.png" loading="lazy" alt="Logo Digiflore" />
-      Digiflore
-    </a>
-    <ul class="nav-links">
-      <li><a href="../index.html">Accueil</a></li>
-      <li><a href="./services.html" class="active">Services</a></li>
-      <li><a href="./apropos.html">À propos</a></li>
-      <li><a href="./contact.html">Contact</a></li>
-    </ul>
-  </nav>
-
-  <main>
-
-    <div class="page-header">
-      <span class="section-num">Services</span>
-      <h1>Ce que je peux faire pour toi ✨</h1>
-      <p>Des solutions sur mesure — pour automatiser, organiser et gagner du temps au quotidien.</p>
-    </div>
-
-    <div class="services-grid">
-
-      <a href="./services/workspace.html" class="service-card">
-        <div class="card-top">
-          <div class="service-icon">🗂️</div>
-          <span class="service-badge">Sur devis</span>
-        </div>
-        <div>
-          <p class="card-label">Automatisation & outils</p>
-          <p class="card-name">Google Workspace sur mesure</p>
-          <p class="card-desc">Formulaires intelligents, tableaux de bord, génération de documents et scripts Apps
-            Script adaptés à ton activité.</p>
-        </div>
-        <p class="card-arrow">Découvrir →</p>
+  <body>
+    <nav>
+      <a href="../index.html" class="nav-logo">
+        <img src="../img/logo.png" loading="lazy" alt="Logo Digiflore" />
+        Digiflore
       </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="./services.html" class="active">Services</a></li>
+        <li><a href="./apropos.html">À propos</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </nav>
 
-      <a href="./services/bases-de-donnees.html" class="service-card">
-        <div class="card-top">
-          <div class="service-icon">🗄️</div>
-          <span class="service-badge">Sur devis</span>
-        </div>
-        <div>
-          <p class="card-label">Données & structuration</p>
-          <p class="card-name">Bases de données</p>
-          <p class="card-desc">Conception et mise en place de bases de données Access ou MySQL adaptées à tes besoins
-            métier.</p>
-        </div>
-        <p class="card-arrow">Découvrir →</p>
-      </a>
+    <main>
+      <div class="page-header">
+        <span class="section-num">Services</span>
+        <h1>Ce que je peux faire pour toi ✨</h1>
+        <p>
+          Des solutions sur mesure — pour automatiser, organiser et gagner du
+          temps au quotidien.
+        </p>
+      </div>
 
-      <a href="./services/administratif.html" class="service-card">
-        <div class="card-top">
-          <div class="service-icon">📥</div>
-          <span class="service-badge">Sur devis</span>
-        </div>
-        <div>
-          <p class="card-label">Organisation & suivi</p>
-          <p class="card-name">Assistance administrative</p>
-          <p class="card-desc">Gestion de tes e-mails, organisation et classement de documents, suivi de tâches — pour
-            libérer
-            du temps sur ton quotidien.</p>
-        </div>
-        <p class="card-arrow">Découvrir →</p>
-      </a>
+      <div class="services-grid">
+        <a href="./services/workspace.html" class="service-card">
+          <div class="card-top">
+            <div class="service-icon">🗂️</div>
+            <span class="service-badge">Sur devis</span>
+          </div>
+          <div>
+            <p class="card-label">Automatisation & outils</p>
+            <p class="card-name">Google Workspace sur mesure</p>
+            <p class="card-desc">
+              Formulaires intelligents, tableaux de bord, génération de
+              documents et scripts Apps Script adaptés à ton activité.
+            </p>
+          </div>
+          <p class="card-arrow">Découvrir →</p>
+        </a>
 
-      <a href="./services/redaction-web.html" class="service-card">
-        <div class="card-top">
-          <div class="service-icon">✍️</div>
-          <span class="service-badge">Sur devis</span>
-        </div>
-        <div>
-          <p class="card-label">Contenus & visibilité</p>
-          <p class="card-name">Rédaction & contenus web</p>
-          <p class="card-desc">Rédaction de contenus, mise à jour de sites internet et de pages Facebook — pour garder
-            une
-            présence en ligne à jour.</p>
-        </div>
-        <p class="card-arrow">Découvrir →</p>
-      </a>
+        <a href="./services/bases-de-donnees.html" class="service-card">
+          <div class="card-top">
+            <div class="service-icon">🗄️</div>
+            <span class="service-badge">Sur devis</span>
+          </div>
+          <div>
+            <p class="card-label">Données & structuration</p>
+            <p class="card-name">Bases de données</p>
+            <p class="card-desc">
+              Conception et mise en place de bases de données Access ou MySQL
+              adaptées à tes besoins métier.
+            </p>
+          </div>
+          <p class="card-arrow">Découvrir →</p>
+        </a>
 
-    </div>
-    <p class="page-note">
-      Retrouve mes services certifiés sur <a href="https://comeup.com/fr/@digiflore">ComeUp</a>
-      <a href="./contact.html">Écris-moi</a>, on en discute ensemble.
-    </p>
+        <a href="./services/administratif.html" class="service-card">
+          <div class="card-top">
+            <div class="service-icon">📥</div>
+            <span class="service-badge">Sur devis</span>
+          </div>
+          <div>
+            <p class="card-label">Organisation & suivi</p>
+            <p class="card-name">Assistance administrative</p>
+            <p class="card-desc">
+              Gestion de tes e-mails, organisation et classement de documents,
+              suivi de tâches — pour libérer du temps sur ton quotidien.
+            </p>
+          </div>
+          <p class="card-arrow">Découvrir →</p>
+        </a>
 
-    <p class="page-note">
-      Tu as un besoin spécifique qui ne rentre pas dans ces cases ?
-      <a href="./contact.html">Écris-moi</a>, on en discute ensemble.
-    </p>
+        <a href="./services/redaction-web.html" class="service-card">
+          <div class="card-top">
+            <div class="service-icon">✍️</div>
+            <span class="service-badge">Sur devis</span>
+          </div>
+          <div>
+            <p class="card-label">Contenus & visibilité</p>
+            <p class="card-name">Rédaction & contenus web</p>
+            <p class="card-desc">
+              Rédaction de contenus, mise à jour de sites internet et de pages
+              Facebook — pour garder une présence en ligne à jour.
+            </p>
+          </div>
+          <p class="card-arrow">Découvrir →</p>
+        </a>
+      </div>
+      <p class="page-note">
+        Retrouve mes services certifiés sur
+        <a href="https://comeup.com/fr/@digiflore">ComeUp</a>
+        <a href="./contact.html">Écris-moi</a>, on en discute ensemble.
+      </p>
 
-  </main>
+      <p class="page-note">
+        Tu as un besoin spécifique qui ne rentre pas dans ces cases ?
+        <a href="./contact.html">Écris-moi</a>, on en discute ensemble.
+      </p>
+    </main>
 
-  <footer>
-    <span class="footer-copy">© 2026 Digiflore</span>
-    <a href="./contact.html">Contact →</a>
-    <a href="../index.html">← Retour à l'accueil</a>
-  </footer>
-
-</body>
-
+    <footer>
+      <span class="footer-copy">© 2026 Digiflore</span>
+      <a href="./contact.html">Contact →</a>
+      <a href="../index.html">← Retour à l'accueil</a>
+    </footer>
+  </body>
 </html>

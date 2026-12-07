@@ -1,0 +1,154 @@
+/* ========================================
+   DIGIFLORE — PAGE CONTACT
+   ======================================== */
+
+/* STRUCTURE */
+main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 2.5rem;
+}
+
+.contact-wrap {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* EN-TÊTE */
+.contact-header {
+  margin-bottom: 2.5rem;
+}
+
+.contact-header .section-num {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contact-header h1 {
+  margin-bottom: 0.75rem;
+  color: var(--brown-mid);
+  font-family: "Lora", serif;
+  font-size: 36px;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.contact-header p {
+  color: var(--brown-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FORMULAIRE */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: var(--brown-mid);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: var(--brown-dark);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  resize: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201, 168, 138, 0.15);
+}
+
+.form-group textarea {
+  min-height: 150px;
+}
+
+/* BOUTON */
+.btn-submit {
+  align-self: flex-start;
+  padding: 0.9rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--beige);
+  color: var(--brown-dark);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+
+.btn-submit:hover {
+  background: var(--border);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* MESSAGE DE CONFIRMATION */
+.success-message {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid #1a7f37;
+  border-radius: 8px;
+  background: #e6ffed;
+  color: #1a7f37;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  main {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .btn-submit {
+    align-self: stretch;
+    text-align: center;
+  }
+}

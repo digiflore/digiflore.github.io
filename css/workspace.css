@@ -1,0 +1,262 @@
+/* ========================================
+   DIGIFLORE — PAGE GOOGLE WORKSPACE
+   Styles spécifiques et ajustements
+   ======================================== */
+
+/* AJUSTEMENTS DE LA PAGE */
+.page-header {
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+}
+
+.page-header .section-num {
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 {
+  font-family: "Lora", serif;
+  font-style: italic;
+  color: var(--brown-mid);
+  margin-bottom: 0.75rem;
+}
+
+.page-header p {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* FIL D'ARIANE */
+.breadcrumb {
+  gap: 0.5rem;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.breadcrumb span {
+  color: var(--accent);
+}
+
+/* CARTE DE SERVICE */
+.service-card {
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+}
+
+.service-card-body {
+  padding: 1.75rem;
+}
+
+.service-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.prestations-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.prestations {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.prestation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.prestation-item::before {
+  content: "→";
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ÉTUDE DE CAS */
+.case-study {
+  margin-top: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.case-study-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--beige);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.case-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+.case-context {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+}
+
+.case-study-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.case-block {
+  padding: 1rem 1.1rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.case-block-title {
+  margin-bottom: 0.5rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-block p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--brown-muted);
+}
+
+.case-block.full-width {
+  grid-column: 1 / -1;
+}
+
+.case-prestations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.case-result {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.case-result-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.case-result p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--brown-mid);
+  font-weight: 500;
+}
+
+/* PIED DE CARTE */
+.service-card-footer {
+  padding-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.service-price {
+  font-size: 13px;
+}
+
+.service-price strong {
+  font-size: 16px;
+}
+
+/* BOUTONS */
+.btn {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition:
+    transform 0.15s,
+    border-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--beige);
+  color: var(--brown-dark);
+}
+
+/* NOTE DE BAS DE PAGE */
+.page-note {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+.page-note a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .service-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .case-study-body {
+    grid-template-columns: 1fr;
+  }
+
+  .case-block.full-width {
+    grid-column: 1;
+  }
+
+  .case-context {
+    margin-left: 0;
+  }
+}
