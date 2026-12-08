@@ -37,24 +37,11 @@
 
     <link rel="stylesheet" href="../css/common.css" />
     <link rel="stylesheet" href="../css/atelier-de-flore.css" />
+    <script src="/js/components.js" defer></script>
   </head>
+
   <body>
-    <nav>
-      <a class="nav-logo" href="../index.html"
-        ><img src="../img/logo.png" alt="Logo Digiflore" />Digiflore</a
-      >
-      <ul class="nav-links">
-        <li><a href="../index.html">Accueil</a></li>
-        <li>
-          <a class="active" href="./atelier-de-flore.html"
-            >L'Atelier de Flore</a
-          >
-        </li>
-        <li><a href="./services.html">Services</a></li>
-        <li><a href="./apropos.html">À propos</a></li>
-        <li><a href="./contact.html">Contact</a></li>
-      </ul>
-    </nav>
+    <digiflore-header></digiflore-header>
 
     <header class="hero">
       <p class="eyebrow">Une création Digiflore</p>
@@ -277,9 +264,7 @@
         <small>Conçu et développé par Digiflore</small>
       </section>
     </main>
-    <footer>
-      <span>© 2026 Digiflore — L'Atelier de Flore</span
-      ><a href="../index.html">Retour à Digiflore</a>
-    </footer>
+
+    <digiflore-footer></digiflore-footer>
   </body>
 </html>
