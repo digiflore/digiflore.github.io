@@ -236,3 +236,65 @@ main {
     font-size: 28px;
   }
 }
+.social-links {
+  margin: 3rem 0;
+}
+
+.social-links h2 {
+  margin-bottom: 0.5rem;
+}
+
+.social-intro {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.social-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.social-name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.social-description {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.social-arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}

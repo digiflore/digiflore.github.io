@@ -20,7 +20,7 @@
     <title>Contact — Digiflore</title>
     <meta
       name="description"
-      content="Contacter Digiflore — créatrice numérique."
+      content="Contactez Digiflore pour échanger sur votre projet de développement web, d'automatisation ou de conception d'outils numériques."
     />
     <link
       rel="canonical"
@@ -47,10 +47,11 @@
       <div class="contact-wrap">
         <div class="contact-header">
           <span class="section-num">Contact</span>
-          <h1>Dis-moi bonjour ✨</h1>
+          <h1>Parlons de ton projet ✨</h1>
           <p>
-            Une question, une collaboration, ou juste l'envie de discuter ?
-            Envoie-moi un message, je te répondrai dès que possible.
+            Tu as un projet, un besoin particulier ou une question sur mes
+            prestations ? Décris-moi ce que tu recherches, je te répondrai dès
+            que possible.
           </p>
         </div>
 
@@ -61,7 +62,8 @@
               type="text"
               id="name"
               name="name"
-              placeholder="Ton prénom ou pseudo"
+              placeholder="Ton prénom ou le nom de ta structure"
+              autocomplete="name"
               required
             />
           </div>
@@ -73,6 +75,7 @@
               id="email"
               name="email"
               placeholder="ton@email.com"
+              autocomplete="email"
               required
             />
           </div>
@@ -82,22 +85,22 @@
             <textarea
               id="message"
               name="message"
-              placeholder="Écris ton message ici…"
+              placeholder="Décris-moi ton besoin ou ton projet..."
               required
             ></textarea>
           </div>
 
           <button type="submit" class="btn-submit">Envoyer →</button>
+          <p class="form-privacy">
+            Les informations transmises sont utilisées uniquement pour répondre
+            à ta demande.
+          </p>
         </form>
         <div id="success-message" class="success-message"></div>
       </div>
     </main>
 
     <!-- FOOTER -->
-    <footer>
-      <span class="footer-copy">© 2026 Digiflore</span>
-      <a href="../index.html">← Retour à l'accueil</a>
-    </footer>
     <script>
       const SCRIPT_URL =
         "https://script.google.com/macros/s/AKfycbyWo7IpCwC4iFWpF3VNdk06eFi-ncjYUhINA3RjvtRSHUefAot4X3NbPzge7lBrNNo/exec";

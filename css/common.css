@@ -91,9 +91,44 @@ nav {
   transition: color 0.2s;
 }
 
+.nav-links a {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0;
+  color: var(--brown-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--brown-dark);
+}
 .nav-links a:hover,
 .nav-links a.active {
+  transform: translateY(-2px);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+.nav-links a.active {
   color: var(--brown-dark);
+  font-weight: 700;
 }
 
 /* PIED DE PAGE */
@@ -124,7 +159,6 @@ footer a:hover {
   color: var(--brown-dark);
 }
 
-/* RESPONSIVE COMMUN */
 /* RESPONSIVE COMMUN */
 @media (max-width: 640px) {
   nav {

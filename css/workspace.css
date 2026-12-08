@@ -260,3 +260,25 @@
     margin-left: 0;
   }
 }
+.case-study-more {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.case-study-more p {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.case-study-link {
+  color: #1a73e8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-study-link:hover {
+  color: #1558a6;
+}

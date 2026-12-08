@@ -12,6 +12,18 @@ class DigifloreHeader extends HTMLElement {
       }
 
       this.innerHTML = await response.text();
+
+      // Identifier la page actuelle
+      const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+
+      this.querySelectorAll(".nav-links a").forEach((link) => {
+        const linkPath = new URL(link.href).pathname.replace(/\/$/, "") || "/";
+
+        if (linkPath === currentPath) {
+          link.classList.add("active");
+          link.setAttribute("aria-current", "page");
+        }
+      });
     } catch (error) {
       console.error("Erreur lors du chargement du header :", error);
     }
