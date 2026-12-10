@@ -1,0 +1,268 @@
+/* ==========================================
+   DIGIFLORE — ACCUEIL DU CENTRE D'AIDE
+========================================== */
+
+:root {
+  --help-accent: #80647a;
+  --help-accent-dark: #684e63;
+  --help-accent-light: #f2edf1;
+  --help-text: #302b30;
+  --help-muted: #716b70;
+  --help-border: #e8e1e6;
+  --help-surface: #ffffff;
+  --help-radius: 14px;
+}
+
+/* Structure */
+
+.help-page {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+  color: var(--help-text);
+}
+
+.help-page * {
+  box-sizing: border-box;
+}
+
+/* Présentation */
+
+.help-hero {
+  padding: 85px 20px 75px;
+  text-align: center;
+}
+
+.help-hero-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.help-eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--help-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.help-hero h1 {
+  margin: 0;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.help-baseline {
+  margin: 18px 0;
+  color: var(--help-accent);
+  font-family: "Lora", serif;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.help-intro {
+  max-width: 630px;
+  margin: 20px auto 0;
+  color: var(--help-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Section des applications */
+
+.help-section {
+  padding: 35px 0 75px;
+}
+
+.help-section-heading {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.help-section-heading h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.help-section-heading p {
+  margin: 0;
+  color: var(--help-muted);
+  line-height: 1.7;
+}
+
+/* Carte application */
+
+.help-product {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 30px;
+  padding: 38px;
+  border: 1px solid var(--help-border);
+  border-radius: 18px;
+  background: var(--help-surface);
+  box-shadow: 0 8px 30px rgba(40, 30, 40, 0.035);
+}
+
+.help-product-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--beige);
+  color: var(--brown-mid);
+  border: 1px solid var(--border);
+  font-size: 2rem;
+}
+
+.help-product-label {
+  color: var(--help-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.help-product-content h3 {
+  margin: 8px 0 10px;
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.help-product-content > p {
+  max-width: 650px;
+  margin: 0 0 28px;
+  color: var(--help-muted);
+  line-height: 1.7;
+}
+
+/* Liste des guides */
+
+.help-guides {
+  display: grid;
+  gap: 12px;
+}
+
+.help-guide-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 19px 21px;
+  border: 1px solid var(--help-border);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--help-text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.help-guide-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(107, 79, 58, 0.1);
+}
+
+.help-guide-number {
+  color: var(--help-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.help-guide-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.help-guide-text strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.help-guide-text small {
+  color: var(--help-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.help-guide-arrow {
+  color: var(--help-accent);
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.help-guide-card:hover .help-guide-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Lien vers la présentation du produit */
+
+.help-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: var(--help-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.help-product-link:hover {
+  color: var(--help-accent-dark);
+  text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .help-hero {
+    padding: 60px 10px 45px;
+  }
+
+  .help-section {
+    padding-top: 25px;
+  }
+
+  .help-product {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .help-product-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+  }
+
+  .help-guide-card {
+    gap: 12px;
+    padding: 16px;
+  }
+}
+
+.help-guide-card.unavailable {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.help-guide-card.unavailable:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.guide-link-disabled {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

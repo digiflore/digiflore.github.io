@@ -1,8 +1,12 @@
+
 /* ========================================
    DIGIFLORE — PAGE D'ACCUEIL
    ======================================== */
 
-/* HERO */
+/* ========================================
+   HERO
+   ======================================== */
+
 .hero {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -54,27 +58,21 @@
   line-height: 1.7;
 }
 
-.hero-button {
-  display: inline-block;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1.5rem;
-  padding: 12px 22px;
-  border-radius: 6px;
-  background: var(--brown-dark);
-  color: var(--cream);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  transition:
-    background 0.2s,
-    transform 0.2s;
 }
 
-.hero-button:hover {
-  background: var(--brown-mid);
-  transform: translateY(-2px);
+.hero-actions .hero-button {
+  margin-top: 0;
 }
 
-/* TAGS */
+/* ========================================
+   TAGS
+   ======================================== */
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -93,7 +91,10 @@
   letter-spacing: 0.5px;
 }
 
-/* SECTIONS */
+/* ========================================
+   SECTIONS
+   ======================================== */
+
 .section {
   padding: 2.5rem;
   border-bottom: 1px solid var(--border);
@@ -122,7 +123,10 @@
   text-transform: uppercase;
 }
 
-/* CARTES DES UNIVERS */
+/* ========================================
+   CARTES DES UNIVERS
+   ======================================== */
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -137,9 +141,9 @@
   background: #fff;
   text-decoration: none;
   transition:
-    transform 0.2s,
-    border-color 0.2s,
-    box-shadow 0.2s;
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .card:hover {
@@ -150,8 +154,8 @@
 
 .card-icon {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   width: 46px;
   height: 46px;
   margin-bottom: 1rem;
@@ -174,7 +178,8 @@
   color: #8a3a3a;
 }
 
-/* Icônes */
+/* Icônes des univers */
+
 .icon-code::before {
   content: "⌨";
   font-size: 20px;
@@ -191,6 +196,7 @@
 }
 
 /* Contenu des cartes */
+
 .card-label {
   margin-bottom: 4px;
   color: var(--accent);
@@ -229,52 +235,9 @@
   content: " →";
 }
 
-/* RESPONSIVE */
-@media (max-width: 640px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 2rem 1.25rem;
-  }
-
-  .hero-tagline {
-    font-size: 24px;
-  }
-
-  .section {
-    padding: 2rem 1.25rem;
-  }
-}
-
 /* ========================================
-   DIGIFLORE — COMPLÉMENTS PAGE D'ACCUEIL
+   EXPERTISES
    ======================================== */
-
-/* HERO — ACTIONS */
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.hero-actions .hero-button {
-  margin-top: 0;
-}
-
-.hero-button.secondary {
-  background: transparent;
-  color: var(--brown-dark);
-  border: 1px solid var(--border);
-}
-
-.hero-button.secondary:hover {
-  background: var(--beige);
-  border-color: var(--accent);
-}
-
-/* EXPERTISES */
 
 .expertise-intro {
   max-width: 650px;
@@ -296,7 +259,7 @@
   transform: translateY(-2px);
 }
 
-/* ICÔNES DES EXPERTISES */
+/* Icônes des expertises */
 
 .icon-tools::before {
   content: "⚙";
@@ -310,13 +273,15 @@
   content: "✦";
 }
 
-/* RÉALISATIONS */
+/* ========================================
+   RÉALISATIONS
+   ======================================== */
 
 .project-featured {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 2rem;
   align-items: center;
+  gap: 2rem;
   padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -375,7 +340,44 @@
   margin-top: 1rem;
 }
 
-/* À PROPOS */
+/* Cartes des projets */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.project-technologies span {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--brown-mid);
+  font-size: 0.75rem;
+}
+
+.project-status {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--brown-muted);
+  font-size: 0.8rem;
+}
+
+.project-card .card-link {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+/* ========================================
+   À PROPOS
+   ======================================== */
 
 .about-content {
   display: block;
@@ -401,7 +403,9 @@
   font-weight: 400;
 }
 
-/* CONTACT */
+/* ========================================
+   CONTACT
+   ======================================== */
 
 .contact-section {
   background: var(--beige);
@@ -412,6 +416,16 @@
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
+}
+
+.contact-text {
+  max-width: 650px;
+}
+
+.contact-text h2 {
+  margin-bottom: 1rem;
+  color: var(--brown-dark);
+  font-size: 22px;
 }
 
 .contact-content p {
@@ -426,20 +440,9 @@
   margin-top: 0;
 }
 
-.icon-mail::before {
-  content: "✉";
-  margin-right: 0.4rem;
-}
-
-/* ACCESSIBILITÉ — FOCUS CLAVIER */
-
-a:focus-visible {
-  outline: 3px solid var(--brown-mid);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-/* RESPONSIVE */
+/* ========================================
+   RESPONSIVE
+   ======================================== */
 
 @media (max-width: 800px) {
   .project-featured {
@@ -451,25 +454,39 @@ a:focus-visible {
     max-height: 350px;
   }
 
-  .about-content {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
   .contact-content {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 }
 
 @media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem;
+  }
+
+  .hero-tagline {
+    font-size: 24px;
+  }
+
   .hero-actions {
-    flex-direction: column;
     align-items: stretch;
+    flex-direction: column;
   }
 
   .hero-actions .hero-button {
     text-align: center;
+  }
+
+  .section {
+    padding: 2rem 1.25rem;
   }
 
   .project-featured {
@@ -483,48 +500,4 @@ a:focus-visible {
   .project-cards {
     grid-template-columns: 1fr;
   }
-}
-
-/* CARTES DES PROJETS */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.project-technologies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.project-technologies span {
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  font-size: 0.75rem;
-  color: var(--brown-mid);
-}
-
-.project-status {
-  margin-top: auto;
-  padding-top: 1rem;
-  font-size: 0.8rem;
-  color: var(--brown-muted);
-}
-
-.project-card .card-link {
-  margin-top: auto;
-  padding-top: 1rem;
-}
-
-.contact-text {
-  max-width: 650px;
-}
-
-.contact-text h2 {
-  margin-bottom: 1rem;
-  color: var(--brown-dark);
-  font-size: 22px;
 }

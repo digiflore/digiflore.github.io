@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-BXMVHFDKNB"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-BXMVHFDKNB");
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Centre d'aide — Digiflore</title>
+    <meta
+      name="description"
+      content="Retrouvez les guides et tutoriels Digiflore pour découvrir et utiliser nos applications et outils numériques."
+    />
+    <link rel="canonical" href="https://digiflore.github.io/guides/" />
+    <link rel="icon" href="/img/logo.png" type="image/png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lora:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/help.css" />
+
+    <script src="/js/components.js" defer></script>
+  </head>
+
+  <body>
+    <digiflore-header></digiflore-header>
+
+    <main class="help-page">
+      <section class="help-hero">
+        <div class="help-hero-content">
+          <h1>Centre d'aide</h1>
+          <p class="help-baseline">
+            Retrouvez les guides pour découvrir et utiliser les créations
+            Digiflore.
+          </p>
+        </div>
+      </section>
+
+      <section class="help-section">
+        <article class="help-product">
+          <div class="help-product-icon" aria-hidden="true">
+            <span>✦</span>
+          </div>
+
+          <div class="help-product-content">
+            <h2>L'Atelier de Flore</h2>
+
+            <p>
+              Votre espace d'écriture local et sécurisé, accompagné d'outils
+              pour analyser et améliorer vos textes.
+            </p>
+
+            <div class="help-guides">
+              <a
+                class="help-guide-card"
+                href="/guides/atelier-de-flore/bien-demarrer.html"
+              >
+                <span class="help-guide-number">01</span>
+                <span class="help-guide-text">
+                  <strong>Bien démarrer</strong>
+                  <small>
+                    Découvrez votre espace de travail et ses principales
+                    fonctionnalités.
+                  </small>
+                </span>
+                <span class="help-guide-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <div class="help-guide-card unavailable" aria-disabled="true">
+                <span class="help-guide-number">02</span>
+                <span class="help-guide-text">
+                  <strong>Passer à Premium</strong>
+                  <small>
+                    Découvrez les fonctionnalités Premium et comment activer
+                    votre licence.
+                  </small>
+                </span>
+                <span class="guide-link-disabled">Prochainement</span>
+              </div>
+            </div>
+
+            <a class="help-product-link" href="/pages/atelier-de-flore.html">
+              Découvrir L'Atelier de Flore →
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <digiflore-footer></digiflore-footer>
+  </body>
+</html>

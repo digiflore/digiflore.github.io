@@ -1,0 +1,258 @@
+/* ========================================
+   DIGIFLORE — GUIDES
+   ======================================== */
+
+/* PAGE */
+
+.guide-page {
+  width: min(100% - 3rem, 900px);
+  margin: 0 auto;
+  padding: 2rem 0 5rem;
+}
+
+/* EN-TÊTE DU GUIDE */
+
+.guide-heading {
+  margin: 2.5rem 0 2rem;
+}
+
+.guide-page .page-title {
+  max-width: 760px;
+  margin-bottom: 1rem;
+  color: var(--brown-dark);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.guide-intro {
+  max-width: 680px;
+  color: var(--brown-muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+/* SOMMAIRE */
+
+.guide-toc {
+  margin: 2.5rem 0 3.5rem;
+  padding: 1.6rem 1.8rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.guide-toc h2 {
+  margin-bottom: 1rem;
+  color: var(--brown-dark);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.guide-toc ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 2rem;
+  padding-left: 1.3rem;
+}
+
+.guide-toc li {
+  padding-left: 0.2rem;
+  color: var(--brown-muted);
+  line-height: 1.5;
+}
+
+.guide-toc a,
+.guide-conclusion a {
+  color: var(--brown-mid);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.guide-toc a:hover,
+.guide-conclusion a:hover {
+  color: var(--brown-dark);
+  background-color: var(--beige);
+}
+
+/* Focus clavier */
+.guide-toc a:focus-visible,
+.guide-conclusion a:focus-visible {
+  outline: 2px solid var(--brown-mid);
+  outline-offset: 3px;
+}
+
+/* CONTENU */
+
+.guide-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.guide-section {
+  scroll-margin-top: 100px;
+}
+
+.guide-section h2 {
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--brown-dark);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.guide-section p {
+  margin: 0 0 1rem;
+  color: var(--brown-dark);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* CAPTURES */
+
+.guide-figure {
+  margin: 1.8rem 0 1.5rem;
+}
+
+.guide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgb(42 33 24 / 6%);
+}
+
+.guide-figure figcaption {
+  margin-top: 0.7rem;
+  color: var(--brown-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* CONSEILS ET AVERTISSEMENTS */
+
+.guide-tip,
+.guide-warning {
+  margin-top: 1.5rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 10px;
+}
+
+.guide-tip {
+  background: #f3eee6;
+  border-left: 3px solid var(--accent);
+}
+
+.guide-warning {
+  background: #f7f0e7;
+  border-left: 3px solid var(--brown-muted);
+}
+
+.guide-tip strong,
+.guide-warning strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--brown-dark);
+  font-size: 0.95rem;
+}
+
+.guide-tip p,
+.guide-warning p {
+  margin: 0;
+  color: var(--brown-mid);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* CONCLUSION */
+
+.guide-conclusion {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: var(--beige);
+  border-radius: 14px;
+}
+
+.guide-conclusion h2 {
+  margin-bottom: 0.8rem;
+  color: var(--brown-dark);
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.guide-conclusion p {
+  max-width: 700px;
+  margin-bottom: 1.2rem;
+  color: var(--brown-mid);
+  line-height: 1.7;
+}
+
+.guide-conclusion ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-left: 1.2rem;
+}
+
+.guide-conclusion li {
+  color: var(--brown-mid);
+}
+
+.guide-conclusion a {
+  color: var(--brown-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.guide-conclusion a:hover {
+  text-decoration-color: var(--brown-dark);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .guide-page {
+    width: min(100% - 2rem, 900px);
+    padding-top: 1.5rem;
+  }
+
+  .guide-heading {
+    margin-top: 2rem;
+  }
+
+  .guide-page .page-title {
+    font-size: 2rem;
+  }
+
+  .guide-toc {
+    margin: 2rem 0 2.5rem;
+    padding: 1.3rem;
+  }
+
+  .guide-toc ol {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .guide-content {
+    gap: 2.8rem;
+  }
+
+  .guide-section h2 {
+    font-size: 1.35rem;
+  }
+
+  .guide-conclusion {
+    margin-top: 3rem;
+    padding: 1.5rem;
+  }
+}
